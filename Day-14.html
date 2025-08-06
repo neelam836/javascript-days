@@ -1,0 +1,202 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Greeting App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border: 2px solid #aaa;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>💬 Enter Your Name</h2>
+  <input type="text" id="username" placeholder="Enter your name" />
+  <button id="submitBtn">Submit</button>
+  <p id="output"></p>
+
+  <script>
+    const btn = document.getElementById("submitBtn");
+    const input = document.getElementById("username");
+    const output = document.getElementById("output");
+
+    btn.addEventListener("click", () => {
+      const name = input.value.trim();
+      output.textContent = name ? `Hello, ${name}! 👋` : "Please enter your name.";
+    });
+  </script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Greeting App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 30px;
+      text-align: center;
+      background: linear-gradient(to right, #f7f9fc, #e6ecf5);
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #output {
+      margin-top: 25px;
+      font-size: 1.4em;
+      color: #333;
+      min-height: 30px;
+    }
+
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .typing {
+      border-right: 2px solid #333;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🎉 Welcome to the Greeting App</h2>
+  <input type="text" id="username" placeholder="Enter your name" />
+  <button id="submitBtn">Greet Me 👋</button>
+  <p id="output"></p>
+
+  <!-- Sound effect -->
+  <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById("submitBtn");
+    const input = document.getElementById("username");
+    const output = document.getElementById("output");
+    const clickSound = document.getElementById("clickSound");
+
+    function showTypingText(text, element) {
+      element.classList.add("typing");
+      element.textContent = '';
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < text.length) {
+          element.textContent += text[i];
+          i++;
+        } else {
+          element.classList.remove("typing");
+          clearInterval(interval);
+        }
+      }, 60); // typing speed
+    }
+
+    btn.addEventListener("click", () => {
+      clickSound.play(); // play click sound
+
+      const name = input.value.trim();
+      if (name) {
+        const greeting = `Hello, ${name}! 👋 You're awesome!`;
+        showTypingText(greeting, output);
+      } else {
+        input.classList.add("shake");
+        output.textContent = "⚠️ Please enter your name.";
+        output.style.color = "red";
+        setTimeout(() => input.classList.remove("shake"), 300);
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+<!-- 💡 What You Can Learn from This:
+Basic HTML structure
+
+JavaScript DOM manipulation
+
+Event listeners (click)
+
+Styling with CSS (hover, border-radius, transitions)
+
+Clean and centered layout
+
+Interactive message with emoji
+
+Form validation (empty check)
+
+Beginner-friendly syntax
